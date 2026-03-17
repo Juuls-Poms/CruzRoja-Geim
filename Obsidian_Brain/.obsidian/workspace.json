@@ -1,0 +1,210 @@
+{
+  "main": {
+    "id": "911471546364f247",
+    "type": "split",
+    "children": [
+      {
+        "id": "65cdb6fbc5a67e47",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8957c33d5c632997",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "466665703a07154b",
+    "type": "split",
+    "children": [
+      {
+        "id": "1adebbac3dc61a08",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fd172f95f8d7d303",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "ebfc664d683ddfb4",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "eaf3ee3b05a385a3",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "3f8a8bd3e528c131",
+    "type": "split",
+    "children": [
+      {
+        "id": "4d440944fbeb8c92",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "93e1c536900fb1ac",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "1d43b5d0d62034f0",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "39d37fe60bb57a44",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "8f4cbfb6e7301964",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "0c2983e4f8183e7f",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "general/LevelManager.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema de LevelManager"
+            }
+          }
+        ],
+        "currentTab": 2
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "8957c33d5c632997",
+  "lastOpenFiles": [
+    "plataformer/WaterSource.md",
+    "plataformer/PlayerHealthController.md",
+    "plataformer/UIMissions.md",
+    "runner/SoundManager.md",
+    "general/PlayerController.md",
+    "plataformer/Dirt.md",
+    "Pooler.md",
+    "general/LevelManager.md",
+    "plataformer/UILevelProgress.md",
+    "plataformer/LightRotator.md",
+    "plataformer/LevelExit.md",
+    "plataformer/EnemyController.md",
+    "plataformer/DirtGenerator3.md",
+    "plataformer/DirtFloraGenerator.md",
+    "plataformer/CascataShaderGUI.md",
+    "plataformer/CameraController.md",
+    "plataformer/AudioManager.md",
+    "plataformer/DryPlatformGenerator.md",
+    "runner/GameManager.md",
+    "runner/PersonajeManager.md",
+    "runner/UIManager.md",
+    "runner/UITiendaPersonaje.md",
+    "runner/UIRunnerMissions.md",
+    "runner/Tren.md",
+    "runner/RunnerCollectible.md",
+    "runner/PotenciadorIman.md"
+  ]
+}

@@ -1,0 +1,187 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ocean 1
+  m_Shader: {fileID: 4800000, guid: e4aa06467aef30d488b709795d1b0bf1, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _ENABLEANIMATION_ON
+  - _ENABLEWAVES_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SpecGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaClip: 0
+    - _AlphaToMask: 0
+    - _Blend: 0
+    - _BlendModePreserveSpecular: 1
+    - _BubbleFreq: 17.36
+    - _BumpScale: 1
+    - _ClearCoatMask: 0
+    - _ClearCoatSmoothness: 0
+    - _Cull: 2
+    - _Cutoff: 0.5
+    - _DarkShadowThreshold: 0.4
+    - _DetailAlbedoMapScale: 1
+    - _DetailNormalMapScale: 1
+    - _DistortionScale2: 1.3
+    - _DistortionSpeed1: 0.07
+    - _DistortionSpeed2: 0.5
+    - _DistortionStrength1: 0.15
+    - _DistortionStrength2: 0.05
+    - _DstBlend: 0
+    - _DstBlendAlpha: 0
+    - _EdgeCutoff: 0.3
+    - _EnableAnimation: 1
+    - _EnableWaves: 1
+    - _EnvironmentReflections: 1
+    - _FoamSpeedThreshold: 1.19
+    - _FoamThreshold: 0.21
+    - _GlossMapScale: 0
+    - _Glossiness: 0
+    - _GlossyReflections: 0
+    - _LightShadowThreshold: -0.24
+    - _Metallic: 0
+    - _MidReflectionBW: 0.16
+    - _MidReflectionY: 0.42
+    - _MidShadowThreshold: 0.85
+    - _NoiseFreq1: 12.1
+    - _NoiseFreq2: 15
+    - _NoiseFreq3: 32.11
+    - _NoiseFreq4: 90
+    - _NoiseFreq5: 2
+    - _NoiseFreq6: 10
+    - _NoiseFreq7: 10
+    - _OcclusionStrength: 1
+    - _Parallax: 0.005
+    - _QueueOffset: 0
+    - _ReceiveShadows: 1
+    - _Smoothness: 0.5
+    - _SmoothnessTextureChannel: 0
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
+    - _SrcBlendAlpha: 1
+    - _Surface: 0
+    - _TexOffsetX: 0
+    - _TexOffsetY: 0
+    - _TexRotation: 0
+    - _TexTileX: 0.74
+    - _TexTileY: 0.9
+    - _TextureScale: 32
+    - _TimeScale: 0.81
+    - _TopReflectionBW: 0.1
+    - _TopReflectionY: 1
+    - _UVRotation: 0
+    - _WaveAmplitude: 0
+    - _WaveAngle: 0.841471
+    - _WaveParallaxStrength: 0.025
+    - _WaveSpeed: 5
+    - _WorkflowMode: 1
+    - _ZWrite: 1
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _CamDir: {r: 0, g: 1, b: 0, a: 0}
+    - _ColBase: {r: 0.56078434, g: 0.66690344, b: 0.8, a: 1}
+    - _ColFoam: {r: 0.5294118, g: 0.7647059, b: 0.75837857, a: 1}
+    - _ColLight: {r: 1, g: 0.95391643, b: 0.83137256, a: 1}
+    - _ColShadow1: {r: 0.47058824, g: 0.6392157, b: 0.53192747, a: 1}
+    - _ColShadow2: {r: 0.36078432, g: 0.40238896, b: 0.52156866, a: 1}
+    - _ColShadow3: {r: 0.7169812, g: 0.6379993, b: 0.41598436, a: 1}
+    - _ColSplash: {r: 0.77, g: 0.86, b: 0.68, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _FoamColor: {r: 0.8125, g: 0.9609, b: 0.9648, a: 1}
+    - _SpecColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+    - _TexOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _TexScale: {r: 0.68, g: 1, b: 0, a: 0}
+    - _UVOffset: {r: 0, g: 0, b: 0, a: 0}
+    - _UVScale: {r: 5, g: 5, b: 0, a: 0}
+    - _WaterColor: {r: 0.4811321, g: 0.15041369, b: 0.043120317, a: 1}
+    - _WaterColor2: {r: 0.3460751, g: 0.9053953, b: 0.9528302, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!114 &6227540446375964955
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 7
