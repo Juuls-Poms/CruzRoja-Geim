@@ -49,4 +49,11 @@ public class MonedaManager : Singleton<MonedaManager>
             PlayerPrefs.Save();
         }
     }
+
+    public void ResetearMonedas()
+    {
+        MonedasTotales = 0;
+        PlayerPrefs.SetInt(MONEDAS_KEY, 0);
+        PlayerPrefs.Save();
+    }
 }

@@ -140,7 +140,7 @@ Material:
     - _TexTileX: 0.74
     - _TexTileY: 0.9
     - _TextureScale: 32
-    - _TimeScale: 0.81
+    - _TimeScale: 1.21
     - _TopReflectionBW: 0.1
     - _TopReflectionY: 1
     - _UVRotation: 0

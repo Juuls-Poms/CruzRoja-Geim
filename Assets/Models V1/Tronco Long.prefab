@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tronco Long
       objectReference: {fileID: 0}
+    - target: {fileID: 7202271454713460447, guid: 00d170f15a1edc84594188e56f36c72e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 20bb23cee698c8f449557e7e6f37a48a, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -8700617353114198275, guid: 00d170f15a1edc84594188e56f36c72e, type: 3}

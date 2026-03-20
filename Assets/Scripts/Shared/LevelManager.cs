@@ -191,6 +191,10 @@ public class LevelManager : MonoBehaviour
         }
         else // Runner
         {
+            // Update the live in-run UI counter shown by UIManager
+            if (GameManager.Instancia != null)
+                GameManager.Instancia.MonedasObtenidasEnEsteNivel++;
+
             // Route through MonedaManager so coins persist across scenes
             if (MonedaManager.Instancia != null)
                 MonedaManager.Instancia.AñadirMonedas(1);
@@ -214,6 +218,10 @@ public class LevelManager : MonoBehaviour
         }
         else // Runner
         {
+            // Update the live in-run UI counter shown by UIManager
+            if (GameManager.Instancia != null)
+                GameManager.Instancia.MonedasObtenidasEnEsteNivel += amount;
+
             if (MonedaManager.Instancia != null)
                 MonedaManager.Instancia.AñadirMonedas(amount);
             else
@@ -350,11 +358,33 @@ public class LevelManager : MonoBehaviour
 
     private Bloque ObtenerInstanciaDelPooler(List<Bloque> lista)
     {
+        // --- SAFETY CHECK ---
+        if (lista == null || lista.Count == 0)
+        {
+            Debug.LogError("[LevelManager] Error: La lista de bloques solicitada está vacía. Asegúrate de asignar prefabs de todos los tipos (Normal, FullVagones, Trenes) en el array 'bloquesPrefab' del Inspector. Usando normales como repuesto...");
+            
+            if (lista != listaBloquesNormales && listaBloquesNormales.Count > 0)
+            {
+                lista = listaBloquesNormales;
+            }
+            else
+            {
+                Debug.LogError("[LevelManager] ¡No hay ni siquiera bloques normales! El juego se detendrá.");
+                return null;
+            }
+        }
+
         int bloqueRandom = Random.Range(0, lista.Count);
         string nombreDelBloque = lista[bloqueRandom].name;
         GameObject instancia = pooler.ObtenerInstanciaDelPooler(nombreDelBloque);
-        instancia.SetActive(true);
-        return instancia.GetComponent<Bloque>();
+        
+        if (instancia != null)
+        {
+            instancia.SetActive(true);
+            return instancia.GetComponent<Bloque>();
+        }
+
+        return null;
     }
 
     private Vector3 EstablecerPosNuevoBloque(float longitud)

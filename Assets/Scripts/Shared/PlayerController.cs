@@ -133,6 +133,7 @@ public class PlayerController : MonoBehaviour
     private float controllerRadio;
     private float controllerAltura;
     private float controllerPosicionY;
+    private float speedScaleTimer = 0f;
 
     // ═══════════════════════════════════════════════════════════════════════
     //  UNITY CALLBACKS
@@ -607,6 +608,12 @@ public class PlayerController : MonoBehaviour
         isProgrammaticSpinning = true;
         if (playerSphereCollider != null) playerSphereCollider.enabled = true;
 
+        // Reset any X/Z pitch (e.g. leftover from water-gun mode) before spinning
+        Vector3 preSpinEuler = transform.localEulerAngles;
+        preSpinEuler.x = 0f;
+        preSpinEuler.z = 0f;
+        transform.localEulerAngles = preSpinEuler;
+
         float elapsed        = 0f;
         float startRotationY = transform.eulerAngles.y;
         float targetRotationY = startRotationY + (360f * spins);
@@ -705,10 +712,21 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        // USER REQUEST: Increase speed by 1 every 20 seconds
+        speedScaleTimer += Time.deltaTime;
+        if (speedScaleTimer >= 20f)
+        {
+            velocidadMovimiento += 1f;
+            speedScaleTimer -= 20f;
+        }
+
         DetectarInput();
         ControlarCarriles();
         CalcularMovimientoVertical();
         MoverPersonaje();
+
+        // Lock rotation entirely in Runner mode to prevent animation root-motion drift
+        transform.rotation = Quaternion.identity;
     }
 
     private void MoverPersonaje()
@@ -721,14 +739,20 @@ public class PlayerController : MonoBehaviour
     {
         if (characterController.isGrounded)
         {
-            EstaSaltando = false;
-            // Negative velocity to keep sticking to the floor. 0f causes micro-bounces that make isGrounded false.
-            posicionVertical = -2f;
+            // Only land if we are not in an active jump this frame.
+            // This prevents the jump from being consumed and immediately reset
+            // (which caused the "must press twice" bug).
+            if (!EstaSaltando)
+            {
+                // Stick to the floor with a small negative velocity to avoid micro-bounces.
+                posicionVertical = -2f;
 
-            if (!EstaDeslizando && !EstaSaltando)
-                playerAnimaciones.MostrarAnimacionCorrer();
+                if (!EstaDeslizando)
+                    playerAnimaciones.MostrarAnimacionCorrer();
+            }
 
-            if (direccionInput == DireccionInput.Arriba)
+            // Jump: only allowed while grounded AND not already jumping
+            if (!EstaSaltando && direccionInput == DireccionInput.Arriba)
             {
                 SoundManager.Instancia.ReproducirSonidoFX(SoundManager.Instancia.saltoClip);
                 posicionVertical = valorSalto;
@@ -742,15 +766,21 @@ public class PlayerController : MonoBehaviour
                 }
             }
 
-            if (direccionInput == DireccionInput.Abajo)
+            // Slide: only allowed while grounded and not already jumping
+            if (!EstaSaltando && direccionInput == DireccionInput.Abajo)
             {
                 if (EstaDeslizando) return;
                 if (coroutineDeslizar != null) StopCoroutine(coroutineDeslizar);
                 DeslizarPersonaje();
             }
+
+            // Clear the jump flag once we've landed (vertical velocity back to floor-stick)
+            if (EstaSaltando && posicionVertical <= 0f)
+                EstaSaltando = false;
         }
         else
         {
+            // In the air: cannot jump again (single jump only in runner)
             if (direccionInput == DireccionInput.Abajo)
             {
                 posicionVertical -= valorSalto;

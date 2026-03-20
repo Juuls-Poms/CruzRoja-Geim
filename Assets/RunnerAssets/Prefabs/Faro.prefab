@@ -33,6 +33,7 @@ Transform:
   m_Children:
   - {fileID: 1429844230968852543}
   - {fileID: 4972742192881930044}
+  - {fileID: 2255332315560183994}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1734677709801236965
@@ -181,6 +182,82 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8dde3b4b2de1c1246a40a7cbc4fadd2e, type: 3}
   m_PrefabInstance: {fileID: 1467446417360889812}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1785173365914464081
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3439918587940349504}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.7408702
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.7408702
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.7408702
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.45943
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.03
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.0938
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+      propertyPath: m_Name
+      value: Arbol seco (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: -8700617353114198275, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+    - {fileID: 65702495048144492, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+--- !u!4 &2255332315560183994 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cb95c57e9041aee41a5cf5a6cc39d094, type: 3}
+  m_PrefabInstance: {fileID: 1785173365914464081}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4794085995239598295
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -232,6 +309,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 19f6dd0771e0afa4c811919e036dbf16, type: 3}
       propertyPath: m_Name
       value: Arbol seco
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 19f6dd0771e0afa4c811919e036dbf16, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2892267968973379088, guid: 19f6dd0771e0afa4c811919e036dbf16, type: 3}
       propertyPath: m_LocalScale.x

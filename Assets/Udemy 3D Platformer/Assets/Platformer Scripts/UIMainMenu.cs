@@ -19,6 +19,14 @@ public class UIMainMenu : MonoBehaviour
 
     private static bool hasShownMainMenu = false;
 
+    /// <summary>
+    /// Call this before reloading the scene so the menu plays again from scratch.
+    /// </summary>
+    public static void ResetMenu()
+    {
+        hasShownMainMenu = false;
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatic()
     {
@@ -91,9 +99,6 @@ public class UIMainMenu : MonoBehaviour
             mainDirector.Play();
         }
 
-        PlayerController player = FindObjectOfType<PlayerController>();
-        CameraController cam = FindObjectOfType<CameraController>();
-
         // 2. Set the persistent spawn position for when returning to this scene
         if (villageSpawnPoint != null)
         {
@@ -102,44 +107,16 @@ public class UIMainMenu : MonoBehaviour
             PlayerPrefs.SetFloat("VillageSpawn_Z", villageSpawnPoint.position.z);
             PlayerPrefs.SetInt("UseVillageSpawn", 1);
             PlayerPrefs.Save();
-            
-            if (player != null)
-            {
-                if (player.charCon != null) player.charCon.enabled = false;
-                
-                Vector3 startPos = player.transform.position;
-                Quaternion startRot = player.transform.rotation;
-                
-                float elapsed = 0f;
-                float duration = 3f;
-
-                while (elapsed < duration)
-                {
-                    elapsed += Time.deltaTime;
-                    float t = Mathf.SmoothStep(0f, 1f, elapsed / duration);
-                    
-                    player.transform.position = Vector3.Lerp(startPos, villageSpawnPoint.position, t);
-                    player.transform.rotation = Quaternion.Slerp(startRot, villageSpawnPoint.rotation, t);
-                    
-                    if(cam != null) cam.SnapToTarget();
-                    
-                    yield return null;
-                }
-
-                player.transform.position = villageSpawnPoint.position;
-                player.transform.rotation = villageSpawnPoint.rotation;
-
-                if (player.charCon != null) player.charCon.enabled = true;
-                player.enabled = true; // Activa el player controller solo cuando termine de moverse
-            }
-            else
-            {
-                yield return new WaitForSeconds(3f);
-            }
         }
-        else
+
+        // Wait for transition duration
+        yield return new WaitForSeconds(3f);
+
+        // 3. Reactivate player control
+        PlayerController player = FindObjectOfType<PlayerController>();
+        if (player != null)
         {
-            yield return new WaitForSeconds(3f);
+            player.enabled = true;
         }
 
         // 4. Deactivate timeline and this menu

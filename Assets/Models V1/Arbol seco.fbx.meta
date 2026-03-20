@@ -3,7 +3,47 @@ guid: 19f6dd0771e0afa4c811919e036dbf16
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Madera.003
+    second: {fileID: 2100000, guid: f40d10485c894e94fb59c98be6d3fa37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Madera.004
+    second: {fileID: 2100000, guid: f40d10485c894e94fb59c98be6d3fa37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Madera.005
+    second: {fileID: 2100000, guid: f40d10485c894e94fb59c98be6d3fa37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Madera.006
+    second: {fileID: 2100000, guid: f40d10485c894e94fb59c98be6d3fa37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Madera.007
+    second: {fileID: 2100000, guid: f40d10485c894e94fb59c98be6d3fa37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Madera.008
+    second: {fileID: 2100000, guid: f40d10485c894e94fb59c98be6d3fa37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Madera.009
+    second: {fileID: 2100000, guid: f40d10485c894e94fb59c98be6d3fa37, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Madera.010
+    second: {fileID: 2100000, guid: f40d10485c894e94fb59c98be6d3fa37, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

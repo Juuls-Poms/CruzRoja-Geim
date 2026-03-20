@@ -20,13 +20,7 @@ public class Pooler : MonoBehaviour
 
     private void CrearPooler()
     {
-        for (int i = 0; i < objsPorCrear.Length; i++)
-        {
-            for (int j = 0; j < cantidadPorObjeto; j++)
-            {
-                instanciasCreadas.Add(AñadirInstancia(objsPorCrear[i]));
-            }
-        }
+        // USER REQUEST: Do not preload instances. We will instantiate them on the fly.
     }
 
     private GameObject AñadirInstancia(GameObject obj)
@@ -39,14 +33,14 @@ public class Pooler : MonoBehaviour
 
     public GameObject ObtenerInstanciaDelPooler(string nombre)
     {
-        for (int i = 0; i < instanciasCreadas.Count; i++)
+        // USER REQUEST: Do not pool/recycle anymore.
+        // Always instantiate a brand new block from the prefab list.
+        for (int i = 0; i < objsPorCrear.Length; i++)
         {
-            if (instanciasCreadas[i].name == nombre)
+            if (objsPorCrear[i].name == nombre)
             {
-                if (instanciasCreadas[i].activeSelf == false)
-                {
-                    return instanciasCreadas[i];
-                }
+                GameObject nuevoObj = AñadirInstancia(objsPorCrear[i]);
+                return nuevoObj;
             }
         }
 
@@ -55,14 +49,11 @@ public class Pooler : MonoBehaviour
 
     public GameObject ObtenerInstanciaDelPooler()
     {
-        for (int i = 0; i < instanciasCreadas.Count; i++)
+        // Fallback (rarely used randomly without name)
+        if (objsPorCrear.Length > 0)
         {
-            if (instanciasCreadas[i].activeSelf == false)
-            {
-                return instanciasCreadas[i];
-            }
+            return AñadirInstancia(objsPorCrear[UnityEngine.Random.Range(0, objsPorCrear.Length)]);
         }
-
         return null;
     }
 }

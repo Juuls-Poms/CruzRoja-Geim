@@ -12,8 +12,8 @@ public class Limite : MonoBehaviour
         if (other.CompareTag("Bloque"))
         {
             EventoSolicitudNuevoBloque?.Invoke();
-            other.transform.position = Vector3.zero;
-            other.gameObject.SetActive(false);
+            // USER REQUEST: Since we are not pooling anymore, destroy the block to free memory.
+            Destroy(other.gameObject);
         }
     }
 }

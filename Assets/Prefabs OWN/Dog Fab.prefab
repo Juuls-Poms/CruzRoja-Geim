@@ -353,6 +353,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   amount: 1
+  dogMoveSpeed: 8
+  dogMoveInterval: 2
   collectParticle: {fileID: 0}
   migrantAnimator: {fileID: 0}
   prefabSpawnPoint: {fileID: 0}

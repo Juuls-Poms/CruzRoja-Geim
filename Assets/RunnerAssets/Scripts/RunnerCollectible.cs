@@ -16,6 +16,15 @@ public class RunnerCollectible : MonoBehaviour
     public CollectibleType type = CollectibleType.Dog;
     public int amount = 1;
 
+    [Header("Dog Movement Settings")]
+    [Tooltip("How fast the dog moves between lanes")]
+    public float dogMoveSpeed = 8f;
+    [Tooltip("How often the dog decides to switch lanes")]
+    public float dogMoveInterval = 3f;
+    private float dogMoveTimer = 0f;
+    private float targetX = 0f;
+    private readonly float[] lanes = { -3.1f, 0f, 3.1f };
+
     [Header("Feedback")]
     public ParticleSystem collectParticle;
 
@@ -25,6 +34,53 @@ public class RunnerCollectible : MonoBehaviour
     public GameObject migrantHappyPrefab;
 
     private bool collected = false;
+
+    private void Start()
+    {
+        if (type == CollectibleType.Dog)
+        {
+            // Initialize targetX to the closest lane to its starting position
+            targetX = GetClosestLane(transform.position.x);
+        }
+    }
+
+    private void Update()
+    {
+        if (type == CollectibleType.Dog && !collected)
+        {
+            dogMoveTimer += Time.deltaTime;
+            
+            // Periodically pick a new lane
+            if (dogMoveTimer >= dogMoveInterval)
+            {
+                dogMoveTimer = 0f;
+                targetX = lanes[Random.Range(0, lanes.Length)];
+            }
+
+            // Move towards the target lane on the X axis only
+            if (Mathf.Abs(transform.position.x - targetX) > 0.01f)
+            {
+                float newX = Mathf.MoveTowards(transform.position.x, targetX, dogMoveSpeed * Time.deltaTime);
+                transform.position = new Vector3(newX, transform.position.y, transform.position.z);
+            }
+        }
+    }
+
+    private float GetClosestLane(float currentX)
+    {
+        float closest = lanes[0];
+        float minDiff = Mathf.Abs(currentX - lanes[0]);
+        for (int i = 1; i < lanes.Length; i++)
+        {
+            float diff = Mathf.Abs(currentX - lanes[i]);
+            if (diff < minDiff)
+            {
+                minDiff = diff;
+                closest = lanes[i];
+            }
+        }
+        return closest;
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -42,18 +98,19 @@ public class RunnerCollectible : MonoBehaviour
 
             if (type == CollectibleType.Migrant)
             {
-                // Play migrant happy animation
+                // Play happy animation on the Migrant NPC itself
                 if (migrantAnimator != null)
                     migrantAnimator.SetTrigger("migrant happy");
 
-                // Spawn and scale-in the prefab
+                // Spawn the happy prefab with a scale-in animation
                 if (migrantHappyPrefab != null && prefabSpawnPoint != null)
                     StartCoroutine(SpawnAndScalePrefab());
                 
+                // NOTE: The Migrant NPC is intentionally NOT destroyed — it stays in the scene.
             }
             else
             {
-                // Visual/Audio feedback
+                // Dog – visual/audio feedback then destroy
                 if (collectParticle != null)
                 {
                     ParticleSystem p = Instantiate(collectParticle, transform.position, Quaternion.identity);
@@ -82,6 +139,12 @@ public class RunnerCollectible : MonoBehaviour
         }
         spawned.transform.localScale = Vector3.one;
 
+        // Also play the happy animation on the spawned prefab (if it has an Animator)
+        Animator spawnedAnim = spawned.GetComponent<Animator>();
+        if (spawnedAnim == null) spawnedAnim = spawned.GetComponentInChildren<Animator>();
+        if (spawnedAnim != null)
+            spawnedAnim.SetTrigger("migrant happy");
+
         // Play collect particle
         if (collectParticle != null)
         {
@@ -89,6 +152,6 @@ public class RunnerCollectible : MonoBehaviour
             p.Play();
         }
 
-        Destroy(gameObject); // Remove the original collectible
+        // The original Migrant NPC is kept alive — do NOT Destroy(gameObject) here.
     }
 }
